@@ -1,291 +1,240 @@
 # 💰 CashPilot
 
-> AI-powered financial copilot for WhatsApp.
+> Um copiloto financeiro conversacional que ajuda pessoas a tomar melhores decisões financeiras através de conversas naturais.
 
-CashPilot is a personal finance assistant that helps users track income, expenses, credit card installments, future cash flow, and make smarter financial decisions through natural language conversations.
+## 📖 Sobre o projeto
 
-Instead of only showing what happened in the past, CashPilot focuses on helping users understand the financial impact of their future decisions.
+O CashPilot é um assistente financeiro baseado em IA cujo objetivo não é apenas registrar receitas e despesas, mas auxiliar o usuário na tomada de decisões financeiras.
 
----
+Diferente dos aplicativos tradicionais de controle financeiro, o CashPilot atua como um copiloto: ele conversa com o usuário, entende seu contexto financeiro, faz perguntas quando necessário e utiliza essas informações para fornecer análises e recomendações fundamentadas.
 
-## 🚀 Vision
+O foco do projeto não é responder apenas perguntas sobre o passado, como:
 
-Most finance apps answer questions like:
+- Quanto eu gastei este mês?
+- Qual é meu saldo atual?
 
-- How much did I spend?
-- What is my current balance?
+Mas principalmente perguntas sobre o futuro, como:
 
-CashPilot goes further and answers questions like:
-
-- Can I afford this purchase?
-- What will happen if I buy this product in installments?
-- Which credit card should I use?
-- How much money will I have available next month?
-- Can I buy an iPhone without compromising my budget?
-- How would my finances change if my income increases?
-
-The goal is to become an AI financial copilot that assists users in making better financial decisions.
+- Posso comprar esse notebook?
+- Vale mais a pena parcelar ou pagar à vista?
+- Como essa compra afetará meu orçamento nos próximos meses?
+- Quanto ainda posso gastar este mês?
+- Estou assumindo mais compromissos do que consigo pagar?
 
 ---
 
-## ✨ Features
+# 🎯 Objetivo
 
-### Current Scope
+O objetivo do CashPilot é permitir que qualquer pessoa converse naturalmente sobre sua vida financeira sem precisar aprender a utilizar planilhas ou sistemas complexos.
 
-- Income registration
-- Expense registration
-- Credit card management
-- Installment tracking
-- Future cash flow calculation
-- Financial commitment analysis
-
-### Planned Features
-
-- WhatsApp integration
-- Natural language understanding with AI
-- Purchase simulations
-- Financial health score
-- Personalized financial recommendations
-- Variable income forecasting
-- Multiple income source management
-- Savings goal tracking
-- Future financial projections
+O usuário fornece apenas as informações que desejar compartilhar, e o sistema constrói gradualmente um contexto financeiro capaz de responder perguntas cada vez mais inteligentes.
 
 ---
 
-## 💬 Example Conversations
+# 💡 Filosofia
 
-### Registering an expense
+O CashPilot segue alguns princípios fundamentais:
 
-**User**
-
-```text
-Spent R$50 on lunch
-```
-
-**CashPilot**
-
-```text
-Expense recorded successfully.
-
-Category: Food
-Amount: R$50
-```
-
-### Registering an installment purchase
-
-**User**
-
-```text
-Bought a monitor for R$1,200 in 10 installments using Nubank
-```
-
-**CashPilot**
-
-```text
-Purchase recorded successfully.
-
-Monthly installment: R$120
-Remaining installments: 10
-```
-
-### Purchase simulation
-
-**User**
-
-```text
-Can I buy a R$7,000 iPhone in 12 installments?
-```
-
-**CashPilot**
-
-```text
-Monthly installment: R$583
-
-Current monthly commitments: R$850
-Projected monthly commitments: R$1,433
-
-Recommendation:
-Proceed with caution.
-```
-
-### Financial guidance
-
-**User**
-
-```text
-I need to pay R$600 to repair my friend's phone. What is the best payment strategy?
-```
-
-**CashPilot**
-
-```text
-Based on your current financial situation:
-
-- Paying in full would consume 70% of your available monthly cash flow.
-- Paying in 3 installments would have a lower impact.
-- Avoid financing options with high interest rates.
-
-Recommended option:
-3 monthly installments.
-```
+- A IA nunca inventa informações.
+- A IA nunca assume dados que o usuário não informou.
+- Sempre que faltar contexto, a IA faz perguntas.
+- Toda recomendação deve ser justificável.
+- Todos os cálculos financeiros pertencem ao Financial Engine.
+- A IA interpreta e explica; ela não realiza regras de negócio.
 
 ---
 
-## 🏗️ Architecture
+# 🚫 O que o CashPilot NÃO faz
 
-```text
-WhatsApp
-    ↓
-Baileys
-    ↓
-API
-    ↓
-AI Interpreter
-    ↓
+Nesta primeira versão, o projeto **não pretende**:
+
+- acessar contas bancárias;
+- utilizar Open Finance;
+- armazenar senhas bancárias;
+- acessar cartões de crédito automaticamente;
+- substituir consultores financeiros;
+- tomar decisões pelo usuário.
+
+Toda análise será baseada exclusivamente nas informações fornecidas durante as conversas.
+
+---
+
+# 🧠 Como funciona
+
+De forma simplificada:
+
+```
+Usuário
+      │
+      ▼
+Conversa
+      │
+      ▼
+IA interpreta a intenção
+      │
+      ▼
 Financial Engine
-    ↓
-SQLite Database
-    ↓
-Response Generator
+      │
+      ▼
+Banco de Dados
+      │
+      ▼
+IA gera uma resposta
 ```
 
----
+A IA atua como intérprete da conversa.
 
-## 🧠 AI Responsibilities
-
-The AI is responsible for:
-
-- Understanding user messages
-- Extracting financial information
-- Identifying user intent
-- Categorizing expenses and income
-- Generating contextual recommendations
-
-The AI is **not responsible for financial calculations**.
-
-All calculations, projections, simulations, and financial rules are handled by the application itself to ensure accuracy and consistency.
+O Financial Engine é responsável por toda a lógica financeira do sistema.
 
 ---
 
-## 🛠️ Tech Stack
+# ✨ Funcionalidades previstas
 
-### Backend
+## MVP
+
+- Cadastro de receitas
+- Cadastro de despesas
+- Cadastro de cartões
+- Compras parceladas
+- Fluxo de caixa futuro
+- Simulações financeiras
+- Recomendações contextualizadas
+- Conversação natural
+
+## Futuras versões
+
+- Integração com WhatsApp
+- Memória financeira de longo prazo
+- Metas financeiras
+- Reserva de emergência
+- Investimentos
+- Open Finance
+- Dashboard Web
+- Aplicativo Mobile
+
+---
+
+# 🏗 Arquitetura
+
+```
+WhatsApp / Web
+
+        │
+
+Conversation Controller
+
+        │
+
+Conversation Manager
+
+        │
+
+AI Interpreter
+
+        │
+
+Financial Engine
+
+        │
+
+Repositories
+
+        │
+
+Database
+```
+
+Cada componente possui responsabilidades bem definidas.
+
+Mais detalhes estão disponíveis na pasta `docs/`.
+
+---
+
+# 🛠 Stack
+
+## Backend
 
 - Node.js
 - TypeScript
 - Express
 
-### Database
+## Banco de Dados
 
 - SQLite
 - Prisma ORM
 
-### AI
+## IA
 
 - Ollama
-- Qwen 3
+- Qwen
 
-### Messaging
+## Mensageria
 
-- Baileys (WhatsApp Web API)
+- Baileys
 
-### Testing
+## Testes
 
 - Vitest
 
 ---
 
-## 📋 Roadmap
+# 📚 Documentação
 
-### Phase 1 — Financial Core
+Toda a documentação do projeto encontra-se na pasta `docs/`.
 
-- [ ] Income registration
-- [ ] Expense registration
-- [ ] Installment tracking
-- [ ] Credit card management
-- [ ] Financial summaries
+Ela contém:
 
-### Phase 2 — WhatsApp Integration
-
-- [ ] WhatsApp connection
-- [ ] Message processing
-- [ ] User interaction flows
-
-### Phase 3 — AI Integration
-
-- [ ] Natural language understanding
-- [ ] Intent detection
-- [ ] Expense categorization
-
-### Phase 4 — Financial Intelligence
-
-- [ ] Purchase simulations
-- [ ] Cash flow projections
-- [ ] Financial health score
-- [ ] Smart recommendations
-
-### Phase 5 — Advanced Features
-
-- [ ] Multiple income sources
-- [ ] Variable income forecasting
-- [ ] Goal tracking
-- [ ] Financial timeline
-- [ ] Personalized financial insights
+- visão do produto;
+- requisitos;
+- regras de negócio;
+- arquitetura;
+- modelo de domínio;
+- fluxos do usuário;
+- padrões de conversação;
+- API;
+- roadmap;
+- tarefas;
+- decisões arquiteturais (ADR).
 
 ---
 
-## 🎯 Project Goals
+# 🧩 Desenvolvimento
 
-CashPilot aims to help users:
+O CashPilot utiliza **Specification-Driven Development (SDD)**.
 
-- Understand their spending habits
-- Manage multiple credit cards
-- Track installment purchases
-- Forecast future cash flow
-- Make safer financial decisions
-- Reduce financial stress
-- Improve long-term financial planning
+Isso significa que:
 
----
-
-## 🔒 Privacy
-
-CashPilot is designed to work without storing sensitive banking information such as:
-
-- Credit card numbers
-- Security codes (CVV)
-- Banking passwords
-- Authentication credentials
-
-Users only provide the financial information necessary for analysis and recommendations.
+- nenhuma funcionalidade deve ser implementada antes de existir uma especificação;
+- toda implementação deve possuir critérios de aceitação;
+- regras de negócio devem estar documentadas;
+- novas funcionalidades devem nascer como uma Task antes de serem codificadas.
 
 ---
 
-## 📌 Current Status
+# 🤖 Desenvolvimento com IA
 
-This project is currently in the planning and architecture phase.
+Este projeto foi estruturado para ser desenvolvido em conjunto com agentes de IA.
 
-The first milestone is to build the Financial Core capable of:
+Antes de implementar qualquer funcionalidade, o agente deve:
 
-- Recording income
-- Recording expenses
-- Tracking installments
-- Calculating future commitments
-- Answering basic financial questions
+1. Ler toda a documentação.
+2. Entender as regras de negócio.
+3. Verificar os ADRs.
+4. Ler a Task correspondente.
+5. Implementar somente o que foi especificado.
 
-before introducing AI-powered recommendations.
-
----
-
-## 📜 License
-
-MIT License
+Caso exista alguma ambiguidade, o agente deve solicitar esclarecimentos antes de modificar qualquer código.
 
 ---
 
-## 🌟 Future Vision
+# 📍 Status
 
-CashPilot is more than an expense tracker.
+Atualmente o projeto encontra-se na fase de especificação.
 
-The long-term vision is to create a personal financial copilot capable of understanding a user's financial reality, projecting future scenarios, and helping them make smarter decisions before committing their money.
+A implementação terá início após a conclusão da documentação do domínio e das regras de negócio.
+
+---
+
+# 📄 Licença
+
+MIT License.
