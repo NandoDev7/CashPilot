@@ -1,6 +1,13 @@
 import express, { Express } from 'express';
 import { config } from './config';
 import { logger } from './shared/logger';
+import { db } from './shared/database/client';
+import { UserRepository } from './modules/user/repositories/UserRepository';
+import { CreateUser } from './modules/user/use-cases/CreateUser';
+import { AuthenticateUser } from './modules/user/use-cases/AuthenticateUser';
+import { UserController } from './modules/user/controllers/UserController';
+import { AppError } from './shared/errors/AppError';
+import { HttpResponse } from './shared/http/response';
 
 export class App {
   private app: Express;
@@ -23,6 +30,11 @@ export class App {
   }
 
   private configureRoutes(): void {
+    const userRepository = new UserRepository(db);
+    const createUser = new CreateUser(userRepository);
+    const authenticateUser = new AuthenticateUser(userRepository);
+    const userController = new UserController(createUser, authenticateUser);
+
     this.app.get('/health', (_req, res) => {
       res.json({
         status: 'ok',
@@ -38,19 +50,20 @@ export class App {
         status: 'running'
       });
     });
+
+    this.app.post('/api/v1/users', (req, res) => userController.create(req, res));
+    this.app.post('/api/v1/users/login', (req, res) => userController.authenticate(req, res));
   }
 
   private configureErrorHandling(): void {
     this.app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
       logger.error('Unhandled error', err);
 
-      res.status(500).json({
-        success: false,
-        error: {
-          code: 'INTERNAL_ERROR',
-          message: config.nodeEnv === 'development' ? err.message : 'Internal server error'
-        }
-      });
+      if (err instanceof AppError) {
+        HttpResponse.error(res, err.code, err.message, err.statusCode);
+      } else {
+        HttpResponse.error(res, 'INTERNAL_ERROR', 'Internal server error', 500);
+      }
     });
   }
 
